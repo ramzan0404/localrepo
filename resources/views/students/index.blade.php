@@ -1,6 +1,10 @@
 <h2>All Students List</h2>
 <a href="{{ route('students.create') }}">Add New Student</a>
 
+@if(session('success'))
+    <p>{{ session('success') }}</p>
+@endif
+
 <table border="1" cellpadding="5">
     <tr>
         <th>Name</th>
