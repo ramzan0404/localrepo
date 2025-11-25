@@ -23,11 +23,12 @@
         <td>{{ $student->batch }}</td>
         <td>
             <a href="{{ route('students.edit', $student->id) }}">Edit</a>
-            <form action="{{ route('students.destroy', $student->id) }}" method="POST" style="display:inline;">
-                @csrf
-                @method('DELETE')
-                <button type="submit">Delete</button>
+           <form action="{{ route('students.destroy', $student->id) }}" method="POST" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this student?');">
+            @csrf
+            @method('DELETE')
+            <button type="submit" class="btn btn-danger">Delete</button>
             </form>
+
         </td>
     </tr>
     @endforeach
