@@ -2,14 +2,27 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CrudController;
+use App\Http\Controllers\AuthController;
 
 
 Route::get('/', function () {
     return view('welcome');
 });
 
-//*************CRUD ROUTS************
+//Auth Login and Register
+//**Register***
+Route::get('/register', [AuthController::class, 'register'])->name("register");
+Route::post('/register', [AuthController::class, 'registerPost'])->name("register.post");
+Route::get('/dashboard', [AuthController::class, 'dashboard'])->name("dashboard");
+Route::get('/logout', [AuthController::class, 'logout'])->name("logout");
 
+//**login***
+Route::get('/login', [AuthController::class, 'login'])->name("login");
+Route::post('/login', [AuthController::class, 'loginPost'])->name("login.post");
+
+
+
+//*************CRUD ROUTS************
 // List all Students 
 Route::get('/students', [CrudController::class, 'index'])->name('students.index');
 
